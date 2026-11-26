@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181e28" media="(prefers-color-scheme: dark)">
+  <title>Python с нуля</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К уроку</a>
+  <header class="topbar">
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Уроки</button>
+    <div class="brand" translate="no">Python<span>с нуля</span></div>
+    <div class="overall">
+      <span id="overall-text"></span>
+      <div class="bar"><div id="overall-fill"></div></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="nav" class="nav" aria-label="Список уроков"></aside>
+    <main id="content" class="content" tabindex="-1"></main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

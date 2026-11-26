@@ -1,0 +1,354 @@
+/* Python с нуля: оформление.
+   Цвета взяты из мира Python: синий и жёлтый. Блоки кода всегда тёмные, как в редакторе. */
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --fg: #1b2430;
+  --muted: #5a6577;
+  --line: #dbe0e8;
+  --control-line: #7b879b; /* рамки кнопок: контраст не ниже 3:1 */
+  --accent: #2f6db5;
+  --accent-fg: #ffffff;
+  --accent-soft: #e5eefb;
+  --yellow: #ffd43b;
+  --good: #17703f;
+  --good-bg: #e1f4e8;
+  --bad: #b3261e;
+  --bad-bg: #fdeae8;
+  --note-bg: #fff6d1;
+  --note-line: #d9a900;
+  --code-bg: #151a23;
+  --code-fg: #e6e9ef;
+  --code-line: #2a3242;
+  --code-control: #5f6d85;
+  --tok-k: #c792ea;
+  --tok-s: #a5e075;
+  --tok-n: #f6b17a;
+  --tok-c: #7f8aa0;
+  --tok-b: #7fcbff;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
+  --topbar-h: 54px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #10141b;
+    --surface: #181e28;
+    --fg: #e6e9ef;
+    --muted: #9aa5b8;
+    --line: #2a3342;
+    --control-line: #5d6a80;
+    --accent: #6aa7ee;
+    --accent-fg: #0c1626;
+    --accent-soft: #1c2a40;
+    --good: #6fdc9b;
+    --good-bg: #16372a;
+    --bad: #ff8f84;
+    --bad-bg: #431f1c;
+    --note-bg: #3a3414;
+    --note-line: #bf9b1a;
+    --code-bg: #0b0f15;
+    --code-line: #232b39;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--topbar-h) + 12px); -webkit-tap-highlight-color: transparent; }
+button, a, textarea { touch-action: manipulation; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+button { font: inherit; }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.content:focus, h1:focus { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 20;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: 8px; }
+
+/* ---------- Верхняя панель ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; white-space: nowrap; }
+.overall span { white-space: nowrap; }
+.brand span { margin-left: 6px; padding: 0 6px; background: var(--yellow); color: #1b2430; border-radius: 5px; }
+
+.overall { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+.bar { width: 140px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+#overall-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+
+.nav-toggle {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+/* ---------- Раскладка ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.nav {
+  position: sticky;
+  top: var(--topbar-h);
+  align-self: start;
+  max-height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  padding: 20px 16px 40px;
+  overscroll-behavior: contain;
+}
+
+.content { padding: 28px 32px 90px; min-width: 0; max-width: 860px; }
+
+/* ---------- Список уроков ---------- */
+
+.level { margin-bottom: 22px; }
+.level h2 { margin: 0; font-family: var(--font-display); font-size: 1rem; }
+.level-num { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-family: var(--font-body); font-weight: 600; }
+.level-desc { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+.level-progress { margin: 2px 0 8px; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.level ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.lesson-link {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lesson-link:hover { background: var(--accent-soft); }
+.lesson-link.current { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--yellow); font-weight: 600; }
+.lesson-link .mark { color: var(--good); font-weight: 700; }
+.lesson-link .count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.nav-footer { margin-top: 10px; }
+.reset-progress {
+  padding: 6px 10px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.reset-progress:hover { color: var(--bad); border-color: var(--bad); }
+.reset-progress.armed { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
+
+/* ---------- Урок ---------- */
+
+.eyebrow { margin: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { margin: 4px 0 20px; font-family: var(--font-display); font-size: 2rem; line-height: 1.2; text-wrap: balance; }
+.theory p { margin: 0 0 14px; max-width: 68ch; }
+
+.note {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: var(--note-bg);
+  border-left: 4px solid var(--note-line);
+  border-radius: 0 8px 8px 0;
+  max-width: 68ch;
+}
+.note code { background: rgba(127, 127, 127, 0.18); }
+
+.example { margin: 0 0 18px; }
+pre.code, pre.out {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  tab-size: 4;
+}
+pre.code code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.example-actions { display: flex; background: var(--code-bg); border-top: 1px solid var(--code-line); padding: 6px 10px; border-radius: 0 0 10px 10px; }
+.example pre.out { border-radius: 0; border-top: 1px solid var(--code-line); color: #cfe9d4; }
+.example pre.out.error, pre.out.error { color: #ff9d94; }
+.example .out:not([hidden]) { order: 3; }
+
+.run-example, .task-actions button {
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.run-example { background: transparent; color: #cfe3ff; border-color: var(--code-control); }
+.run-example:hover { background: #222b3a; border-color: #8fa0bd; }
+.task-actions button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.task-actions button.primary:hover { filter: brightness(1.08); background: var(--accent); }
+/* Второстепенные действия: подсказка, решение, сброс. Тише основных. */
+.task-actions .aside { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.task-actions .aside button { border-color: transparent; background: transparent; color: var(--muted); padding-inline: 10px; }
+.task-actions .aside button:hover { color: var(--fg); background: var(--accent-soft); border-color: transparent; }
+.task-actions .aside button[aria-expanded="true"] { color: var(--fg); background: var(--accent-soft); }
+.task-actions button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.task-actions button:disabled { opacity: 0.6; cursor: progress; }
+
+/* ---------- Практика ---------- */
+
+.tasks-title { margin: 36px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 1.4rem; }
+
+.task {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.task h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.1rem; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.task > p { margin: 0 0 12px; }
+.badge { padding: 1px 10px; border-radius: 999px; background: var(--good-bg); color: var(--good); font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; }
+
+.editor {
+  display: block;
+  width: 100%;
+  min-height: 130px;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--code-line);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  tab-size: 4;
+  white-space: pre;
+  overflow-x: auto;
+  resize: vertical;
+}
+.editor-help { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+.task-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.hint-box, .solution-box { margin-top: 12px; }
+.hint-box { padding: 10px 14px; background: var(--note-bg); border-left: 4px solid var(--note-line); border-radius: 0 8px 8px 0; }
+.solution-box .label { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.solution-box pre.code { border-radius: 10px; }
+
+.feedback { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.result { padding: 10px 14px; border-radius: 8px; }
+.result.good { background: var(--good-bg); color: var(--good); }
+.result.bad { background: var(--bad-bg); color: var(--bad); }
+.result ul { margin: 6px 0 0; padding-left: 20px; color: var(--fg); }
+.result li { white-space: pre-wrap; margin-bottom: 4px; overflow-wrap: anywhere; }
+.feedback pre.out { border-radius: 10px; }
+.out-label { font-size: 0.8rem; color: var(--muted); margin-bottom: -4px; }
+
+.lesson-footer { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.lesson-done { padding: 10px 14px; background: var(--good-bg); color: var(--good); border-radius: 8px; font-weight: 600; }
+.next-lesson {
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.next-lesson:hover { filter: brightness(1.08); }
+
+/* ---------- Телефон ---------- */
+
+@media (pointer: coarse) {
+  .run-example, .task-actions button, .nav-toggle, .reset-progress, .next-lesson { min-height: 44px; }
+  .lesson-link { min-height: 44px; }
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .nav-toggle { display: inline-block; }
+  .overall .bar { display: none; }
+  .topbar { padding: 8px 14px; gap: 10px; }
+  .content { padding: 20px 16px 70px; }
+  h1 { font-size: 1.6rem; }
+
+  .nav {
+    display: none;
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9;
+    max-height: none;
+    background: var(--bg);
+  }
+  body.nav-open .nav { display: block; }
+  body.nav-open { overflow: hidden; }
+  .task-actions .aside { margin-left: 0; width: 100%; }
+  .task { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #overall-fill { transition: none; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
