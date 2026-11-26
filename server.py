@@ -6,6 +6,7 @@
 """
 
 import json
+import os
 import sys
 import threading
 import webbrowser
@@ -216,17 +217,24 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    # На хостинге (Render и т.п.) порт приходит в переменной окружения PORT
+    hosted = "PORT" in os.environ
+    if hosted:
+        port = int(os.environ["PORT"])
+    else:
+        port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    host = "0.0.0.0" if hosted else "127.0.0.1"
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        server = ThreadingHTTPServer((host, port), Handler)
     except OSError:
         print("Порт", port, "занят. Попробуй другой: python server.py 8080")
         return
 
     url = "http://127.0.0.1:" + str(port)
-    print("Сайт запущен:", url)
-    print("Остановить: Ctrl+C")
-    threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+    print("Сайт запущен:", url if not hosted else host + ":" + str(port), flush=True)
+    if not hosted:
+        print("Остановить: Ctrl+C")
+        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

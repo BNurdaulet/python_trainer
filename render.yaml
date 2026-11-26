@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: python-trainer
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python server.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
